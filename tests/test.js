@@ -1,0 +1,10 @@
+const {calc,classifyFWI}=require('../app.js');
+const v={litterSupCm:2,litterInfCm:3,woodFineCover:5,woodCoarseCover:5,shrubCover:40,shrubHeight:.8,herbCover:20,herbHeight:.4,yearsSinceFire:5,treeHeight:15,crownBase:7,dap:18,density:800,maxLowerReduction:50,drying:0,maxScorchPct:33,scenT1:10,scenW1:4,scenT2:15,scenW2:6,season:3,temp:12,rh:55,daysNoRain:5,insolationCorr:0,dmc:12,ffmc:82,windSurface:4,wind10:12,slope:10,fuelType:1,ignitionLine:100,parcelLength:200,burnHours:4,subunitLength:50,treeSeason:0};
+const r=calc(v), assert=(c,m)=>{if(!c)throw new Error(m)};
+assert(Math.abs(r.loadSup-2.163*Math.pow(2,.926))<1e-9,'loadSup');
+assert(Math.abs(r.moistureLower-275*Math.exp(-0.04106*12))<1e-9,'moistureLower');
+assert(r.rosContra>0&&r.rosFavor>r.rosContra,'ros');
+assert(r.flameFavor>0&&r.intFavor>0,'flame');
+assert(classifyFWI(12,82,12)==='Ótimo','fwi');
+assert(Math.abs(r.lowerMoistureForMax-102.841)<0.01,'presc window vs Excel N10');
+console.log('OK',JSON.stringify({loadSurface:r.loadSurface,moistureFine:r.moistureFine,rosContra:r.rosContra,rosFavor:r.rosFavor,flameFavor:r.flameFavor,generic:r.generic.classe,fwi:r.fwiClass},null,1));
