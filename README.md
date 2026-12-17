@@ -27,3 +27,18 @@ em texto (copiar ou descarregar .md/JSON/CSV).
 Apoio à decisão apenas. **Não substitui prescrição oficial, autorização nem
 avaliação no terreno.** DMC/FFMC e dias sem chuva devem ser confirmados; a cor das
 estações no mapa é indicativa (sem combustível local). Ver limitações em `docs/formulas.md`.
+
+## Resultado visual, mapa nacional e GEE
+- Veredicto grande verde→vermelho (índice de prescrição 0–100), escalas/gauges
+  e gráficos (ECMWF 48 h, velocidade/probabilidade), além de tabela e texto.
+- Mapa nacional automático: grelha ~0,25° sobre Portugal continental, ECMWF
+  (Open-Meteo multi-localização) com o combustível do formulário, cores
+  verde→vermelho, seletor Hoje/+6 dias, Nacional/Local.
+- **Clicar num lugar (ou pesquisar/geolocalização/coordenadas) mostra logo o
+  resultado desse lugar**, sem botão extra.
+- Mapas base: carta topográfica estilo militar (OpenTopoMap), Esri topo, OSM,
+  híbrido satélite+nomes, satélite, terreno, claro e escuro. (Carta Militar
+  oficial IGeoE não incluída: sem endpoint WMS público confirmado.)
+- GEE: `gee/piropinus_gee.js` para o Earth Engine Code Editor (ERA5-Land,
+  NDVI Sentinel-2, declive SRTM); exige conta/autenticação GEE própria.
+  Na página há estimativas em-browser (VPD, orvalho) rotuladas como estimadas.

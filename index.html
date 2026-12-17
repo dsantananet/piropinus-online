@@ -3,10 +3,23 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head>
 <body><header><h1>PiroPinus Online</h1><p>Guia de Fogo Controlado em Pinhal Bravo — versão 2.5.1 (dezembro de 2026), Paulo Fernandes, Carlos Loureiro e Hermínio Botelho. Implementação web não oficial, baseada no Excel original em <code>data/</code>.</p></header>
 <main>
-<section class="card"><h2>Mapa — nacional / local</h2><div id="map"></div>
+<section class="card"><h2>Mapa — nacional / local</h2>
+<div class="toolbar"><label class="inline">Mapa base <select id="basemapSel"></select></label><button id="btnNacional">Nacional</button><button id="btnLocal">Local</button>
+<label class="inline">Dia <input id="daySlider" type="range" min="0" max="6" step="1" value="0"> <b id="dayLabel">Hoje</b></label></div>
+<div id="map"></div>
+<div class="legend"><span class="sw" style="background:hsl(120,75%,42%)"></span>Ótimo
+<span class="sw" style="background:hsl(72,75%,42%)"></span>Sub-ótimo
+<span class="sw" style="background:hsl(36,75%,42%)"></span>Marginal
+<span class="sw" style="background:hsl(0,75%,42%)"></span>Fora de prescrição</div>
+<div id="gridStatus" aria-live="polite"></div>
+<p><b>Clique num lugar do mapa e o resultado desse lugar aparece logo abaixo</b> (veredicto, cores, gráficos, tabela e texto), sem botão extra.</p>
+<label>Pesquisar lugar <input id="placeSearch" type="text" placeholder="Ex.: Castelo Branco, Serra da Estrela…"></label>
+<button id="btnSearch">Pesquisar e calcular</button><button id="btnGeo">A minha localização</button>
+<div id="placeLabel"></div>
 <p>Clique no mapa para escolher o ponto. Marcadores: estações IPMA coloridas pela prescrição genérica (verde ótimo, amarelo sub-ótimo, vermelho fora, cinzento sem dados).</p>
 <label>Latitude <input id="lat" type="number" step="0.0001" value="40.2"></label>
 <label>Longitude <input id="lon" type="number" step="0.0001" value="-8.4"></label>
+<button id="btnCoords">Calcular coordenadas</button>
 <button id="btnIpma">Usar estação IPMA mais próxima</button>
 <button id="btnEcmwf">Usar previsão ECMWF (Open-Meteo)</button>
 <div id="meteoStatus" aria-live="polite"></div><div id="forecast"></div></section>
@@ -17,10 +30,12 @@
 <section class="card"><h2>4–5. Humidade e fogo</h2><div class="grid" id="fireFields"></div></section>
 <section class="card"><h2>6–7. Ignição e árvores</h2><div class="grid" id="planFields"></div></section>
 </form>
+<section class="card"><h2>Resultado visual</h2><div id="verdict"></div><div id="gauges" class="grid"></div><div id="charts"></div></section>
+<section class="card"><h2>Valores estimados / Google Earth Engine (GEE)</h2><div id="estimates"></div></section>
 <section class="card"><h2>Resultados e resposta em texto</h2><div id="results"></div>
 <textarea id="report" rows="18" readonly></textarea>
 <button id="copy">Copiar relatório</button><button id="dlMd">Descarregar .md</button>
 <button id="dlJson">Exportar JSON</button><button id="dlCsv">Exportar CSV</button>
 <p><a href="data/piropinus2.5.1_port_0_tqmf.xlsx">Excel original (base)</a> · <a href="docs/formulas.md">Mapeamento de fórmulas</a></p></section>
 </main><footer>Apoio à decisão. Não substitui prescrição oficial, autorização, nem avaliação no terreno.</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script></body></html>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script><script src="visual.js"></script></body></html>

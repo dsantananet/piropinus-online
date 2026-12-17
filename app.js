@@ -149,6 +149,7 @@ if(typeof document!=="undefined"){
    ["Vento superfície estimado folha 10 (km/h)",fmt(r.windSurfaceEst)]];
   $("results").innerHTML="<table>"+rows.map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join("")+"</table>";
   $("report").value=report(v,r); window._last={v,r};
+  document.dispatchEvent(new CustomEvent("piro:render",{detail:{v,r,point}}));
  }
  document.addEventListener("input",render); render();
  const download=(name,text,type="text/plain")=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();};
@@ -160,6 +161,9 @@ if(typeof document!=="undefined"){
  const map=L.map("map").setView([39.6,-8.0],7);
  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(map);
  let marker=L.marker([point.lat,point.lon]).addTo(map);
+ window.PiroMap=map; window.PiroValues=values; window.PiroCalc=calc;
+ window.PiroSetPoint=(lat,lon,zoom)=>{point={lat,lon};$("lat").value=lat.toFixed(4);$("lon").value=lon.toFixed(4);marker.setLatLng([lat,lon]);if(zoom)map.setView([lat,lon],zoom);render();};
+ window.PiroPoint=()=>point;
  map.on("click",e=>{point=e.latlng;$("lat").value=point.lat.toFixed(4);$("lon").value=point.lng.toFixed(4);marker.setLatLng(point);render();});
  const dist=(a,b,c,d)=>{const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
  let stations=[],obs={};
@@ -197,7 +201,8 @@ if(typeof document!=="undefined"){
  $("btnEcmwf").onclick=async()=>{
   try{point={lat:+$("lat").value,lon:+$("lon").value};
    const u=`https://api.open-meteo.com/v1/forecast?latitude=${point.lat}&longitude=${point.lon}&models=ecmwf_ifs025&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&forecast_days=7&timezone=Europe%2FLisbon`;
-   const j=await fetch(u).then(r=>r.json()); const h=j.hourly;
+   const j=await fetch(u).then(r=>r.json()); const h=j.hourly; window._hourly=h; window._daily=j.daily;
+   document.dispatchEvent(new CustomEvent("piro:ecmwf",{detail:{hourly:h,daily:j.daily}}));
    const now=new Date(); let i=h.time.findIndex(t=>new Date(t)>=now); if(i<0)i=0;
    $("temp").value=h.temperature_2m[i];$("rh").value=h.relative_humidity_2m[i];$("wind10").value=h.wind_speed_10m[i];
    // dias sem chuva estimados da previsão passada não disponível: usar precip. diária futura como aviso
