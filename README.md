@@ -18,10 +18,11 @@ em texto (copiar ou descarregar .md/JSON/CSV).
 - **Mapa**: Leaflet + OpenStreetMap, vista nacional de Portugal e zoom local;
   estações IPMA coloridas pela prescrição genérica indicativa.
 
-## Publicar no GitHub Pages
-1. Criar repositório no GitHub e enviar esta pasta (`git init`, commit, push).
-2. Settings → Pages → Source: **GitHub Actions** (workflow `.github/workflows/pages.yml` incluído).
-3. O site fica em `https://<utilizador>.github.io/<repo>/`.
+## Publicação
+O site público é https://dsantananet.github.io/piropinus-online/ .
+O GitHub Pages publica a raiz da branch `main` pelo modo legado; não existe
+um workflow Actions neste repositório. No IGNISPYRO, o projeto é divulgado
+nas notícias, com ligação ao site e ao código de origem.
 
 ## Limitações e aviso
 Apoio à decisão apenas. **Não substitui prescrição oficial, autorização nem
@@ -36,9 +37,7 @@ estações no mapa é indicativa (sem combustível local). Ver limitações em `
   verde→vermelho, seletor Hoje/+6 dias, Nacional/Local.
 - **Clicar num lugar (ou pesquisar/geolocalização/coordenadas) mostra logo o
   resultado desse lugar**, sem botão extra.
-- Mapas base: carta topográfica estilo militar (OpenTopoMap), Esri topo, OSM,
-  híbrido satélite+nomes, satélite, terreno, claro e escuro. (Carta Militar
-  oficial IGeoE não incluída: sem endpoint WMS público confirmado.)
+- Mapas base sem ArcGIS: Carta Militar do arquivo NAS (cache 2019, até nível16) por GeoServer WMTS; OpenTopoMap; OSM; ortofoto DGT2025 do Continente e híbrido com nomes. Fora da cobertura DGT mantém-se OSM. Claro/escuro via CARTO. A data do arquivo não comprova atualização cartográfica.
 - GEE: `gee/piropinus_gee.js` para o Earth Engine Code Editor (ERA5-Land,
   NDVI Sentinel-2, declive SRTM); exige conta/autenticação GEE própria.
   Na página há estimativas em-browser (VPD, orvalho) rotuladas como estimadas.

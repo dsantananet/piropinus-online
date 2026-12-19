@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PiroPinus Online — Fogo Controlado em Pinhal Bravo</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head>
-<body><header><h1>PiroPinus Online</h1><p>Guia de Fogo Controlado em Pinhal Bravo — versão 2.5.1 (dezembro de 2026), Paulo Fernandes, Carlos Loureiro e Hermínio Botelho. Implementação web não oficial, baseada no Excel original em <code>data/</code>.</p></header>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body><header><p><a href="https://ignispyro.pt/#noticias">IGNISPYRO · Notícias</a></p><h1>PiroPinus Online</h1><p>Guia de Fogo Controlado em Pinhal Bravo — versão 2.5.1 (dezembro de 2026), Paulo Fernandes, Carlos Loureiro e Hermínio Botelho. Implementação web não oficial, baseada no Excel original em <code>data/</code>.</p></header>
 <main>
 <section class="card"><h2>Mapa — nacional / local</h2>
 <div class="toolbar"><label class="inline">Mapa base <select id="basemapSel"></select></label><button id="btnNacional">Nacional</button><button id="btnLocal">Local</button>
@@ -36,6 +36,6 @@
 <textarea id="report" rows="18" readonly></textarea>
 <button id="copy">Copiar relatório</button><button id="dlMd">Descarregar .md</button>
 <button id="dlJson">Exportar JSON</button><button id="dlCsv">Exportar CSV</button>
-<p><a href="data/piropinus2.5.1_port_0_tqmf.xlsx">Excel original (base)</a> · <a href="docs/formulas.md">Mapeamento de fórmulas</a></p></section>
+<p><a href="https://github.com/dsantananet/piropinus-online/raw/refs/heads/main/data/piropinus2.5.1_port_0_tqmf.xlsx">Excel original (base)</a> · <a href="https://github.com/dsantananet/piropinus-online/blob/main/docs/formulas.md">Mapeamento de fórmulas</a></p></section>
 </main><footer>Apoio à decisão. Não substitui prescrição oficial, autorização, nem avaliação no terreno.</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script><script src="visual.js"></script></body></html>
+<script src="vendor/leaflet.js"></script><script src="app.js"></script><script src="visual.js"></script></body></html>

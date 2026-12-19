@@ -199,27 +199,16 @@ if(typeof module!=="undefined")module.exports={prescriptionScore,scoreColor,verd
 function initBasemaps(){
   const map=window.PiroMap; if(!map)return;
   map.eachLayer(l=>{if(l instanceof L.TileLayer)map.removeLayer(l);});
-  const osm=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"});
-  const carta=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
-    {attribution:"© OpenTopoMap (CC-BY-SA), dados OSM/SRTM",maxZoom:17});
-  const esriTopo=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-    {attribution:"Esri, HERE, Garmin, FAO, NOAA, USGS"});
-  const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {attribution:"Esri, Maxar, Earthstar Geographics"});
-  const labels=L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png",
-    {attribution:"© OpenStreetMap © CARTO",pane:"overlayPane"});
-  const hibrido=L.layerGroup([sat,labels]);
-  const terreno=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}",
-    {attribution:"Esri, USGS"});
-  const claro=L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    {attribution:"© OpenStreetMap © CARTO"});
-  const escuro=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    {attribution:"© OpenStreetMap © CARTO"});
-  const bases={"Carta topográfica (estilo militar)":carta,"Carta topográfica Esri":esriTopo,
-    "OpenStreetMap":osm,"Híbrido (satélite + nomes)":hibrido,"Satélite":sat,
-    "Terreno / relevo":terreno,"Claro":claro,"Escuro":escuro};
-  carta.addTo(map);
-  L.control.layers(bases,null,{collapsed:false,position:"topright"}).addTo(map);
+  const osm=()=>L.tileLayer("https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:19});
+  const military=L.tileLayer("https://ignispyro.pt/mission-control/ogc/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=ignispyro_public%3Acarta_militar&STYLE=&TILEMATRIXSET=EPSG%3A900913&TILEMATRIX=EPSG%3A900913%3A{z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png",{attribution:"Carta Militar · arquivo NAS · cache 22/05/2019",maxNativeZoom:16,maxZoom:20,bounds:[[36.22,-13.91],[42.86,-1.72]],noWrap:true});
+  const topo=()=>L.tileLayer("https://a.tile.opentopomap.org/{z}/{x}/{y}.png",{attribution:"© OpenTopoMap (CC-BY-SA), dados OSM/SRTM",maxZoom:17});
+  const ortho=()=>L.tileLayer.wms("https://geo.dgterritorio.gov.pt/wms/ortos2025",{layers:"Ortos2025-RGB",format:"image/jpeg",version:"1.1.1",attribution:"DGT · Ortofoto 2025 · CC BY 4.0",bounds:[[36.85,-9.60],[42.2,-6.05]],maxZoom:19});
+  const labels=()=>L.tileLayer("https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap © CARTO",pane:"overlayPane"});
+  const claro=L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap © CARTO"});
+  const escuro=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap © CARTO"});
+  const bases={"Carta Militar (cache 2019)":L.layerGroup([osm(),military]),"Topográfico (OSM/SRTM)":topo(),"OpenStreetMap":osm(),"Híbrido (DGT 2025 + nomes)":L.layerGroup([osm(),ortho(),labels()]),"Ortofoto DGT 2025 (Continente)":L.layerGroup([osm(),ortho()]),"Relevo topográfico":topo(),"Claro":claro,"Escuro":escuro};
+  Object.values(bases)[0].addTo(map);
+  L.control.layers(bases,null,{collapsed:true,position:"topright"}).addTo(map);
   const sel=$v("basemapSel");
   if(sel){sel.innerHTML=Object.keys(bases).map(k=>`<option>${k}</option>`).join("");
     sel.onchange=()=>{Object.values(bases).forEach(l=>map.removeLayer(l));bases[sel.value].addTo(map);};}
